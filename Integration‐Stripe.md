@@ -43,18 +43,18 @@ STRIPE_WEBHOOK_SECRET=whsec_xxx
 
 ---
 
-## 🔗 Intégration via Hightekers
+## 🔗 Compte Stripe Personnel
 
-**Peppol Light utilise Hightekers comme partenaire d'intégration Stripe.**
+**Peppol Light utilise un compte Stripe direct sous la structure légale de Jean Louis Kinndjock.**
 
-**Avantages :**
-- ✅ Configuration simplifiée
-- ✅ Support technique inclus
-- ✅ Webhooks pré-configurés
-- ✅ Facturation automatique
+**Configuration :**
+1. Créer un compte Stripe Business
+2. Vérifier l'identité (KYC)
+3. Ajouter les informations bancaires
+4. Activer les paiements en EUR
+5. Configurer les webhooks vers Replit
 
-**Contact Hightekers :** (à ajouter)
-
+**Temps d'activation :** 24-48h après soumission documents
 ---
 
 ## 💻 Code Backend
