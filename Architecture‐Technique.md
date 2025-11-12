@@ -59,15 +59,65 @@ Utilisateur → Frontend React → Backend Node.js → Airtable
 
 ---
 
-## 🔷 3. Authentification (Firebase Auth)
+## 🔷 3. Authentification (JWT Custom)
 
-**Méthodes :**
-- Email + mot de passe
-- Google OAuth (futur)
+**Méthode :** JSON Web Tokens (JWT) + bcrypt
+
+**Pourquoi pas Firebase ?**
+- ✅ Plus simple (un outil en moins)
+- ✅ Contrôle total sur l'auth
+- ✅ Cohérence stack low-code
+- ✅ Pas de dépendance externe
+
+**Implémentation :**
+```javascript
+// Signup
+const bcrypt = require('bcrypt');
+const hashedPassword = await bcrypt.hash(password, 10);
+await airtable('Users').create({
+  email,
+  password_hash: hashedPassword,
+  created_at: new Date().toISOString()
+});
+
+// Login
+const jwt = require('jsonwebtoken');
+const user = await airtable('Users').select({
+  filterByFormula: `{email} = '${email}'`
+}).firstPage();
+
+const isValid = await bcrypt.compare(password, user.password_hash);
+if (isValid) {
+  const token = jwt.sign(
+    { userId: user.id, email: user.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+  res.json({ token });
+}
+
+// Middleware de protection
+const verifyToken = (req, res, next) => {
+  const token = req.headers['authorization'];
+  if (!token) return res.status(401).json({ error: 'No token' });
+  
+  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    if (err) return res.status(403).json({ error: 'Invalid token' });
+    req.userId = decoded.userId;
+    next();
+  });
+};
+```
 
 **Stockage :**
-- UID Firebase → Airtable `Users.firebase_uid`
-- Token JWT pour sécuriser les routes
+- Tokens JWT côté client (localStorage ou cookies httpOnly)
+- User data dans Airtable (`Users.email` + `Users.password_hash`)
+
+**Sécurité :**
+- ✅ Passwords hashés (bcrypt, 10 rounds)
+- ✅ Tokens expiration 7 jours
+- ✅ HTTPS (SSL Replit)
+- ✅ Rate limiting (anti brute-force)
 
 ---
 
