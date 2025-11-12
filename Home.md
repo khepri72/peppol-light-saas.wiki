@@ -24,9 +24,9 @@ Fournir un outil simple pour aider les PME belges à :
 |---------|-------|------|
 | Frontend | React + Vite | Interface trilingue (FR/NL/EN) |
 | Backend | Node.js (Replit) | API + traitement factures |
-| Authentification | Firebase Auth | Gestion utilisateurs |
+| | Authentification | JWT + bcrypt | Gestion utilisateurs sécurisée |
 | Base de données | Airtable | Stockage users + factures |
-| Paiement | Stripe (via Hightekers) | Abonnements 29€/99€ |
+| Paiement | Stripe  | Abonnements 29€/99€ |
 | Email | SendGrid | Notifications automatiques |
 | Automatisation | n8n | Webhooks Stripe + SendGrid |
 | Design | Figma | UI/UX composants |
